@@ -1,29 +1,12 @@
 #!/usr/bin/env bash
-# Uninstall tmux-ultimate and restore backups if available
-
 set -euo pipefail
 
-RED='\033[0;31m'
-GREEN='\033[0;32m'
-YELLOW='\033[1;33m'
-NC='\033[0m'
-
-echo -e "${RED}Uninstalling tmux-ultimate...${NC}"
-echo ""
-
-# Find most recent backup
-backup=$(ls -t "$HOME/.tmux.conf.backup."* 2>/dev/null | head -1)
-
-if [ -n "$backup" ]; then
-  echo -e "${YELLOW}Restoring backup: $backup${NC}"
-  cp "$backup" "$HOME/.tmux.conf"
-else
-  echo -e "${YELLOW}No backup found. Removing .tmux.conf${NC}"
-  rm -f "$HOME/.tmux.conf"
+if systemctl --user status >/dev/null 2>&1; then
+  systemctl --user disable --now tmux-ultimate.service tmux-ultimate-snapshot.timer 2>/dev/null || true
 fi
 
-echo -e "${GREEN}Done. You may also want to:${NC}"
-echo "  - Remove plugins: rm -rf ~/.tmux/plugins"
-echo "  - Remove scripts: rm -rf ~/.tmux/scripts"
-echo "  - Remove sessions: rm -rf ~/.tmux/sessions"
-echo "  - Remove logs: rm -rf ~/tmux-logs"
+echo "tmux-ultimate user units disabled when possible."
+echo "Restore a backup from ~/.tmux/backups/install-* with:"
+echo "  tar -C \$HOME -xzf ~/.tmux/backups/install-*/.tmux.conf.tar.gz"
+echo
+echo "No files were removed automatically. This preserves recovery data."

@@ -1,156 +1,81 @@
 #!/usr/bin/env bash
-# ╔══════════════════════════════════════════════════════════════════╗
-# ║       TMUX ULTIMATE — Automated Installer                     ║
-# ╚══════════════════════════════════════════════════════════════════╝
-
 set -euo pipefail
 
-CYAN='\033[0;36m'
-MAGENTA='\033[0;35m'
-YELLOW='\033[1;33m'
-GREEN='\033[0;32m'
-RED='\033[0;31m'
-DIM='\033[2m'
-BOLD='\033[1m'
-NC='\033[0m'
+repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ts="$(date -u +%Y%m%dT%H%M%SZ)"
+backup_dir="$HOME/.tmux/backups/install-$ts"
 
-REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
-TMUX_DIR="$HOME/.tmux"
+need() {
+  command -v "$1" >/dev/null 2>&1 || {
+    echo "missing required command: $1" >&2
+    exit 1
+  }
+}
 
-info()    { echo -e "${CYAN}[*]${NC} $1"; }
-success() { echo -e "${GREEN}[+]${NC} $1"; }
-warn()    { echo -e "${YELLOW}[!]${NC} $1"; }
-error()   { echo -e "${RED}[-]${NC} $1"; }
+need tmux
+need git
+need tar
 
-echo ""
-echo -e "${MAGENTA}${BOLD}"
-cat << 'LOGO'
-  ╔╦╗╔╦╗╦ ╦═╗ ╦
-   ║ ║║║║ ║╔╩╦╝
-   ╩ ╩ ╩╚═╝╩ ╚═  ULTIMATE v4.0
-LOGO
-echo -e "${NC}"
-echo -e "${DIM}  Thermonuclear Edition Installer${NC}"
-echo ""
+umask 077
+mkdir -p "$backup_dir" "$HOME/.tmux" "$HOME/.config/tmux/conf.d" "$HOME/.config/systemd/user" "$HOME/.local/state/tmux-ultimate/logs" "$HOME/.local/state/tmux-ultimate/snapshots"
+chmod 700 "$HOME/.tmux" "$HOME/.tmux/backups" "$backup_dir" 2>/dev/null || true
 
-# ── Check tmux ──────────────────────────────────────────────────
-if ! command -v tmux &>/dev/null; then
-  error "tmux is not installed!"
-  echo ""
-  info "Install tmux first:"
-  echo "  Ubuntu/Debian:  sudo apt install tmux"
-  echo "  Fedora/RHEL:    sudo dnf install tmux"
-  echo "  macOS:          brew install tmux"
-  echo "  Arch:           sudo pacman -S tmux"
-  exit 1
-fi
-
-TMUX_VER=$(tmux -V | grep -oE '[0-9]+\.[0-9]+')
-info "Found tmux version: ${TMUX_VER}"
-
-# ── Check dependencies ──────────────────────────────────────────
-info "Checking optional dependencies..."
-
-deps=("fzf" "git" "bc" "curl" "htop" "tree")
-missing=()
-
-for dep in "${deps[@]}"; do
-  if command -v "$dep" &>/dev/null; then
-    echo -e "  ${GREEN}+${NC} $dep"
-  else
-    echo -e "  ${YELLOW}-${NC} $dep ${DIM}(optional)${NC}"
-    missing+=("$dep")
+for path in "$HOME/.tmux.conf" "$HOME/.config/tmux" "$HOME/.bashrc"; do
+  if [ -e "$path" ]; then
+    tar -C "$HOME" -czf "$backup_dir/$(basename "$path").tar.gz" "${path#$HOME/}"
   fi
 done
 
-# Nice-to-haves
-for dep in "lazygit" "mc" "ranger" "node" "python3" "kubectl" "docker"; do
-  if command -v "$dep" &>/dev/null; then
-    echo -e "  ${GREEN}+${NC} $dep"
-  fi
-done
+install -m 0644 "$repo_dir/tmux.conf" "$HOME/.tmux.conf"
+find "$repo_dir/conf.d" -maxdepth 1 -type f -name '*.tmux' -print0 |
+  while IFS= read -r -d '' file; do
+    install -m 0644 "$file" "$HOME/.config/tmux/conf.d/$(basename "$file")"
+  done
 
-if [ ${#missing[@]} -gt 0 ]; then
-  echo ""
-  warn "Missing optional deps: ${missing[*]}"
-  warn "Some features will be limited. Install them for full experience."
-fi
-echo ""
+mkdir -p "$HOME/.tmux/scripts" "$HOME/.tmux/sessions"
+find "$repo_dir/scripts" -maxdepth 1 -type f -name '*.sh' -print0 |
+  while IFS= read -r -d '' file; do
+    install -m 0755 "$file" "$HOME/.tmux/scripts/$(basename "$file")"
+  done
 
-# ── Backup existing config ──────────────────────────────────────
-if [ -f "$HOME/.tmux.conf" ]; then
-  backup="$HOME/.tmux.conf.backup.$(date +%Y%m%d_%H%M%S)"
-  warn "Backing up existing .tmux.conf -> $backup"
-  cp "$HOME/.tmux.conf" "$backup"
+if [ -d "$repo_dir/sessions" ]; then
+  find "$repo_dir/sessions" -maxdepth 1 -type f -name '*.sh' -print0 |
+    while IFS= read -r -d '' file; do
+      install -m 0755 "$file" "$HOME/.tmux/sessions/$(basename "$file")"
+    done
 fi
 
-if [ -d "$TMUX_DIR/scripts" ]; then
-  backup_dir="$TMUX_DIR/scripts.backup.$(date +%Y%m%d_%H%M%S)"
-  warn "Backing up existing scripts -> $backup_dir"
-  cp -r "$TMUX_DIR/scripts" "$backup_dir"
+if [ -d "$repo_dir/systemd/user" ]; then
+  find "$repo_dir/systemd/user" -maxdepth 1 -type f -print0 |
+    while IFS= read -r -d '' file; do
+      install -m 0644 "$file" "$HOME/.config/systemd/user/$(basename "$file")"
+    done
 fi
 
-# ── Install config ──────────────────────────────────────────────
-info "Installing tmux.conf..."
-cp "$REPO_DIR/tmux.conf" "$HOME/.tmux.conf"
-success "tmux.conf installed"
+mkdir -p "$HOME/.bashrc.d"
+install -m 0644 "$repo_dir/shell/tmux-ultimate.bash" "$HOME/.bashrc.d/tmux-ultimate.bash"
+if ! grep -q 'tmux-ultimate.bash' "$HOME/.bashrc" 2>/dev/null; then
+  printf '\n# tmux-ultimate shell integration\n[ -r "$HOME/.bashrc.d/tmux-ultimate.bash" ] && . "$HOME/.bashrc.d/tmux-ultimate.bash"\n' >> "$HOME/.bashrc"
+fi
 
-# ── Install scripts ─────────────────────────────────────────────
-info "Installing scripts..."
-mkdir -p "$TMUX_DIR/scripts"
-cp "$REPO_DIR/scripts/"*.sh "$TMUX_DIR/scripts/"
-chmod +x "$TMUX_DIR/scripts/"*.sh
-success "Scripts installed to $TMUX_DIR/scripts/"
+chmod 700 "$HOME/.tmux" "$HOME/.tmux/resurrect" "$HOME/.local/state/tmux-ultimate" "$HOME/.local/state/tmux-ultimate/logs" "$HOME/.local/state/tmux-ultimate/snapshots" 2>/dev/null || true
+find "$HOME/.tmux/backups" -type d -exec chmod 700 {} + 2>/dev/null || true
+find "$HOME/.tmux/backups" -type f -exec chmod 600 {} + 2>/dev/null || true
 
-# ── Install session templates ───────────────────────────────────
-info "Installing session templates..."
-mkdir -p "$TMUX_DIR/sessions"
-cp "$REPO_DIR/sessions/"*.sh "$TMUX_DIR/sessions/"
-chmod +x "$TMUX_DIR/sessions/"*.sh
-success "Session templates installed to $TMUX_DIR/sessions/"
+"$HOME/.tmux/scripts/tmux-normalize-plugin-remotes.sh" 2>/dev/null || true
+if [ ! -x "$HOME/.tmux/plugins/tpm/tpm" ]; then
+  "$HOME/.tmux/scripts/tmux-plugin-bootstrap.sh"
+fi
 
-# ── Create log directory ────────────────────────────────────────
-mkdir -p "$HOME/tmux-logs"
-success "Log directory created at ~/tmux-logs"
+tmux source-file -n "$HOME/.tmux.conf"
+"$HOME/.tmux/scripts/tmux-bootstrap.sh" god
 
-# ── Install TPM (tmux plugin manager) ──────────────────────────
-if [ ! -d "$TMUX_DIR/plugins/tpm" ]; then
-  info "Installing TPM (Tmux Plugin Manager)..."
-  git clone https://github.com/tmux-plugins/tpm "$TMUX_DIR/plugins/tpm" 2>/dev/null
-  success "TPM installed"
+if systemctl --user status >/dev/null 2>&1; then
+  systemctl --user daemon-reload
+  systemctl --user enable --now tmux-ultimate.service tmux-ultimate-snapshot.timer
 else
-  success "TPM already installed"
+  echo "user systemd bus is unavailable; units were installed but not enabled" >&2
 fi
 
-# ── Install plugins ─────────────────────────────────────────────
-info "Installing tmux plugins via TPM..."
-if [ -f "$TMUX_DIR/plugins/tpm/bin/install_plugins" ]; then
-  "$TMUX_DIR/plugins/tpm/bin/install_plugins" 2>/dev/null || true
-  success "Plugins installed"
-else
-  warn "TPM install script not found. Start tmux and press Prefix+I to install plugins."
-fi
-
-# ── Done ────────────────────────────────────────────────────────
-echo ""
-echo -e "${GREEN}${BOLD}Installation complete!${NC}"
-echo ""
-echo -e "  ${CYAN}Next steps:${NC}"
-echo "  1. Start tmux:             tmux"
-echo "  2. Install plugins:        Prefix (Ctrl+a) + I"
-echo "  3. Reload config:          Prefix (Ctrl+a) + r"
-echo ""
-echo -e "  ${CYAN}Quick reference:${NC}"
-echo "  Prefix:                    Ctrl+a"
-echo "  Split horizontal:          Prefix + |"
-echo "  Split vertical:            Prefix + -"
-echo "  Navigate panes:            Alt + h/j/k/l"
-echo "  Switch windows:            Alt + 1-9"
-echo "  Popup terminal:            Prefix + t"
-echo "  Popup git:                 Prefix + g"
-echo "  Session wizard:            Prefix + f"
-echo "  Context menu:              Prefix + ;"
-echo "  File sidebar:              Prefix + Tab"
-echo ""
-echo -e "  ${DIM}See README.md for the full keybinding reference.${NC}"
-echo ""
+echo "installed tmux-ultimate"
+echo "backup directory: $backup_dir"

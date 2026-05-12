@@ -1,5 +1,13 @@
+backups/
+*.log
+*.tmp
 *.swp
 *.swo
 *~
 .DS_Store
 Thumbs.db
+local.tmux
+.env
+*.secret
+*.token
+secrets/

@@ -1,0 +1,6 @@
+[Unit]
+Description=Save and validate tmux recovery snapshot
+
+[Service]
+Type=oneshot
+ExecStart=%h/.tmux/scripts/tmux-watchdog.sh god

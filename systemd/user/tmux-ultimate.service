@@ -1,0 +1,12 @@
+[Unit]
+Description=Bootstrap persistent tmux session for this user
+After=default.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=%h/.tmux/scripts/tmux-bootstrap.sh god
+ExecStop=%h/.tmux/scripts/tmux-snapshot.sh
+
+[Install]
+WantedBy=default.target
