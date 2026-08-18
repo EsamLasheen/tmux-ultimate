@@ -1,0 +1,7 @@
+# Ayu Mirage — clean, vibrant, orange-accented.
+NAME="Ayu Mirage"
+LIGHT=0
+BG0="#1f2430"; BG1="#1a1f29"; BG2="#232834"
+FG0="#cbccc6"; FG1="#707a8c"; FG2="#565b66"
+ACCENT="#ffa759"; GREEN="#bae67e"; YELLOW="#ffd580"; RED="#f28779"
+PURPLE="#d4bfff"; CYAN="#5ccfe6"; ORANGE="#ffa759"; SELECT="#33415e"

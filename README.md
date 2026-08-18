@@ -1,8 +1,10 @@
 # tmux-ultimate
 
-Production-oriented tmux configuration for VPS and long-running terminal work.
-The current architecture is modular, recoverable, and conservative by default:
-security and persistence are prioritized over visual effects.
+A production-grade, heavily-extended tmux configuration for VPS and
+long-running terminal work. Modular, recoverable, and secure — but now with a
+theme engine (12 palettes, powerline tabs), a fuzzy command palette, session
+wizard, theme-aware status widgets, and a curated plugin suite. Built to be
+fast, safe, and genuinely fun to use.
 
 ## Install
 
@@ -19,16 +21,36 @@ The installer:
 - installs user systemd units to `~/.config/systemd/user`
 - bootstraps the persistent `god` session
 
-## Theme
+## Themes
 
-The status line uses the Tokyo Night palette (`conf.d/35-theme.tmux`) with
-zero dependencies. Nerd Font glyphs are enabled automatically when any Nerd
-Font is installed on the system (`fc-list`); otherwise the status line falls
-back to plain glyphs that render in any font. Override the detection at any
-time:
+12 palettes ship in `themes/` and are applied by the theme engine to every
+surface: status line, powerline window tabs, pane borders, copy mode, messages
+and popups. Switching is instant and persists across restarts.
+
+| key | theme | key | theme |
+| --- | --- | --- | --- |
+| `tokyonight` | Tokyo Night | `onedark` | One Dark |
+| `catppuccin-mocha` | Catppuccin Mocha | `rosepine` | Rosé Pine |
+| `catppuccin-latte` | Catppuccin Latte (light) | `everforest` | Everforest |
+| `dracula` | Dracula | `kanagawa` | Kanagawa |
+| `gruvbox` | Gruvbox | `ayu` | Ayu Mirage |
+| `nord` | Nord | `solarized` | Solarized Dark |
 
 ```bash
-tmux set -g @nerd_font on    # or off
+tmux-theme.sh list                 # show themes
+tmux-theme.sh apply dracula        # apply one
+tmux-theme.sh random               # surprise me
+```
+
+Or press `prefix y` for the fuzzy picker with a live palette preview. Pin a
+theme in `local.tmux` with `set -g @theme "nord"`.
+
+Icons and powerline glyphs render on the **attaching** terminal, so they are on
+by default. If your terminal has no [Nerd Font](https://www.nerdfonts.com),
+the status line falls back to plain glyphs:
+
+```bash
+tmux set -g @nerd_font off
 ```
 
 If the user systemd bus is available, it enables:
@@ -54,17 +76,47 @@ sudo loginctl enable-linger "$USER"
 
 Prefix is `Ctrl-a`.
 
+**Core**
 - `Prefix r`: reload config
+- `Prefix C-p`: **command palette** (launch everything)
 - `Prefix f`: fuzzy session picker
+- `Prefix N`: new-session wizard (templates or blank)
+- `Prefix y`: theme picker (live preview)
+
+**Recovery & health**
 - `Prefix R`: save a compressed recovery snapshot
-- `Prefix Ctrl-r`: restore latest recovery snapshot
+- `Prefix M-r`: restore latest recovery snapshot
 - `Prefix W`: run tmux doctor
+- `Prefix i`: system dashboard popup
+
+**Workspaces**
 - `Prefix A`: create or attach the AI workspace
 - `Prefix M`: create or attach the monitor workspace
 - `Prefix t`: popup scratch tmux session
-- `Prefix T`: popup system monitor
+- `Prefix T`: popup system monitor (btop/htop)
 - `Prefix g`: popup git UI or git log
-- `F12`: nested tmux protection toggle
+- `Prefix u`: grab a URL from the pane scrollback
+- `Prefix F12`: nested tmux protection toggle
+
+**Plugins**
+- `Prefix Tab`: extrakto fuzzy autocomplete from pane history
+- `Prefix o` / `Prefix O`: pomodoro start / cancel
+- `Prefix L`: toggle pane logging
+- `F3`: tmux-fzf menu
+
+## Plugins
+
+Managed by [TPM](https://github.com/tmux-plugins/tpm). Install with
+`prefix I`, update with `prefix U`.
+
+- `tmux-resurrect` + `tmux-continuum` — save/restore sessions, auto-save
+- `tmux-fzf` — fuzzy session/window/pane/command pickers (`F3`)
+- `tmux-yank` — system clipboard integration
+- `tmux-sessionist` — session management helpers
+- `tmux-logging` — pane logging (`prefix L`)
+- `extrakto` — fuzzy autocomplete from pane history (`prefix Tab`)
+- `tmux-pomodoro-plus` — focus timer in the status line
+- `vim-tmux-navigator` — seamless vim/tmux pane navigation
 
 ## Recovery
 
@@ -119,8 +171,9 @@ set -g status-interval 5
 ```text
 tmux.conf                  entrypoint
 conf.d/                    modular tmux config
-scripts/                   recovery, audit, workspace, status helpers
-sessions/                  legacy workspace templates
+themes/                    color palettes for the theme engine
+scripts/                   theme engine, widgets, pickers, recovery helpers
+sessions/                  session workspace templates
 systemd/user/              user service and timer units
 shell/                     optional shell integration
 rollback.sh                restore latest installer backup

@@ -1,0 +1,7 @@
+# Nord — arctic, icy blue calm.
+NAME="Nord"
+LIGHT=0
+BG0="#2e3440"; BG1="#3b4252"; BG2="#434c5e"
+FG0="#eceff4"; FG1="#d8dee9"; FG2="#4c566a"
+ACCENT="#88c0d0"; GREEN="#a3be8c"; YELLOW="#ebcb8b"; RED="#bf616a"
+PURPLE="#b48ead"; CYAN="#8fbcbb"; ORANGE="#d08770"; SELECT="#434c5e"

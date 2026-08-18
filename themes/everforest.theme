@@ -1,0 +1,7 @@
+# Everforest Dark — comfortable green forest tones.
+NAME="Everforest Dark"
+LIGHT=0
+BG0="#2d353b"; BG1="#272e33"; BG2="#232a2e"
+FG0="#d3c6aa"; FG1="#b9c0ab"; FG2="#859289"
+ACCENT="#7fbbb3"; GREEN="#a7c080"; YELLOW="#dbbc7f"; RED="#e67e80"
+PURPLE="#d699b6"; CYAN="#83c092"; ORANGE="#e69875"; SELECT="#374145"

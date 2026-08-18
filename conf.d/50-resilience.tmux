@@ -10,5 +10,6 @@ set -g @continuum-restore "on"
 set -g @continuum-save-interval "15"
 
 bind R run-shell -b "~/.tmux/scripts/tmux-snapshot.sh" \; display-message "tmux snapshot requested"
-bind C-r run-shell -b "~/.tmux/scripts/tmux-restore-latest.sh" \; display-message "tmux restore requested"
+# C-r is owned by tmux-resurrect; snapshot restore lives on M-r.
+bind M-r run-shell -b "~/.tmux/scripts/tmux-restore-latest.sh" \; display-message "tmux restore requested"
 bind W display-popup -E -w 90% -h 85% "~/.tmux/scripts/tmux-doctor.sh; printf '\npress enter...'; read _"

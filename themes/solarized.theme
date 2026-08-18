@@ -1,0 +1,7 @@
+# Solarized Dark — precision-engineered low contrast.
+NAME="Solarized Dark"
+LIGHT=0
+BG0="#002b36"; BG1="#073642"; BG2="#00212b"
+FG0="#839496"; FG1="#93a1a1"; FG2="#586e75"
+ACCENT="#268bd2"; GREEN="#859900"; YELLOW="#b58900"; RED="#dc322f"
+PURPLE="#6c71c4"; CYAN="#2aa198"; ORANGE="#cb4b16"; SELECT="#073642"

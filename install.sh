@@ -32,11 +32,18 @@ find "$repo_dir/conf.d" -maxdepth 1 -type f -name '*.tmux' -print0 |
     install -m 0644 "$file" "$HOME/.config/tmux/conf.d/$(basename "$file")"
   done
 
-mkdir -p "$HOME/.tmux/scripts" "$HOME/.tmux/sessions"
+mkdir -p "$HOME/.tmux/scripts" "$HOME/.tmux/sessions" "$HOME/.tmux/themes" "$HOME/.tmux/bin"
 find "$repo_dir/scripts" -maxdepth 1 -type f -name '*.sh' -print0 |
   while IFS= read -r -d '' file; do
     install -m 0755 "$file" "$HOME/.tmux/scripts/$(basename "$file")"
   done
+
+if [ -d "$repo_dir/themes" ]; then
+  find "$repo_dir/themes" -maxdepth 1 -type f -name '*.theme' -print0 |
+    while IFS= read -r -d '' file; do
+      install -m 0644 "$file" "$HOME/.tmux/themes/$(basename "$file")"
+    done
+fi
 
 if [ -d "$repo_dir/sessions" ]; then
   find "$repo_dir/sessions" -maxdepth 1 -type f -name '*.sh' -print0 |
@@ -65,6 +72,12 @@ find "$HOME/.tmux/backups" -type f -exec chmod 600 {} + 2>/dev/null || true
 "$HOME/.tmux/scripts/tmux-normalize-plugin-remotes.sh" 2>/dev/null || true
 if [ ! -x "$HOME/.tmux/plugins/tpm/tpm" ]; then
   "$HOME/.tmux/scripts/tmux-plugin-bootstrap.sh"
+fi
+
+# Best-effort: provide a user-local fzf for the fuzzy pickers.
+if ! command -v fzf >/dev/null 2>&1 && [ ! -x "$HOME/.tmux/bin/fzf" ]; then
+  "$HOME/.tmux/scripts/tmux-get-fzf.sh" 2>/dev/null ||
+    echo "note: fzf bootstrap skipped (offline?); pickers will prompt to install" >&2
 fi
 
 # Validate first, then apply the configuration to the live server. TPM's

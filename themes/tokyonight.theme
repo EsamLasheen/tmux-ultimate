@@ -1,0 +1,7 @@
+# Tokyo Night — deep blue-purple, high contrast.
+NAME="Tokyo Night"
+LIGHT=0
+BG0="#1a1b26"; BG1="#24283b"; BG2="#16161e"
+FG0="#c0caf5"; FG1="#a9b1d6"; FG2="#565f89"
+ACCENT="#7aa2f7"; GREEN="#9ece6a"; YELLOW="#e0af68"; RED="#f7768e"
+PURPLE="#bb9af7"; CYAN="#7dcfff"; ORANGE="#ff9e64"; SELECT="#2d3f5e"

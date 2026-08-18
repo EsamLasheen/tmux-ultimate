@@ -1,0 +1,7 @@
+# Kanagawa — Japanese ink painting, wave blues.
+NAME="Kanagawa"
+LIGHT=0
+BG0="#1f1f28"; BG1="#16161d"; BG2="#2a2a37"
+FG0="#dcd7ba"; FG1="#c8c093"; FG2="#727169"
+ACCENT="#7e9cd8"; GREEN="#76946a"; YELLOW="#c0a36e"; RED="#c34043"
+PURPLE="#957fb8"; CYAN="#6a9589"; ORANGE="#ffa066"; SELECT="#2d4f67"

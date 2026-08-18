@@ -1,0 +1,7 @@
+# Gruvbox Dark — warm retro groove.
+NAME="Gruvbox Dark"
+LIGHT=0
+BG0="#282828"; BG1="#1d2021"; BG2="#3c3836"
+FG0="#ebdbb2"; FG1="#d5c4a1"; FG2="#a89984"
+ACCENT="#83a598"; GREEN="#b8bb26"; YELLOW="#fabd2f"; RED="#fb4934"
+PURPLE="#d3869b"; CYAN="#8ec07c"; ORANGE="#fe8019"; SELECT="#504945"

@@ -1,0 +1,7 @@
+# Catppuccin Mocha — soft pastel dark, the community favorite.
+NAME="Catppuccin Mocha"
+LIGHT=0
+BG0="#1e1e2e"; BG1="#181825"; BG2="#11111b"
+FG0="#cdd6f4"; FG1="#a6adc8"; FG2="#6c7086"
+ACCENT="#89b4fa"; GREEN="#a6e3a1"; YELLOW="#f9e2af"; RED="#f38ba8"
+PURPLE="#cba6f7"; CYAN="#94e2d5"; ORANGE="#fab387"; SELECT="#313244"

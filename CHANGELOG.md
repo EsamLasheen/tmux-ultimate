@@ -1,5 +1,30 @@
 # Changelog
 
+## 7.0.0 - 2026-08-18 "Hyperdrive"
+
+- **Theme engine** (`scripts/tmux-theme.sh`): 12 built-in palettes applied to
+  every surface (status line, powerline window tabs, pane borders, copy mode,
+  messages, popups). Live-switch with no reload; choice persists across restarts.
+  Themes: Tokyo Night, Catppuccin Mocha/Latte, Dracula, Gruvbox, Nord,
+  Solarized, One Dark, Rosé Pine, Everforest, Kanagawa, Ayu.
+- **Theme picker** (`prefix y`): fzf picker with a live palette-swatch preview.
+- **Command palette** (`prefix C-p`): fuzzy launcher for every feature.
+- **Session wizard** (`prefix N`): create sessions from templates (devops,
+  webdev, python, sysadmin, ai, docker) or blank.
+- **Theme-aware status widgets** (`scripts/tmux-widgets.sh`): cpu/mem/disk/load/
+  git/battery/user/clock, colored to match the active theme.
+- **URL grabber** (`prefix u`) and **system dashboard** (`prefix i`) popups.
+- Icons & powerline glyphs render on the attaching terminal; default ON with a
+  graceful plain-glyph fallback (`set -g @nerd_font off`).
+- Self-installing fzf (`scripts/tmux-get-fzf.sh`) so fuzzy pickers work on any
+  host without root.
+- Plugins: added `extrakto` (fuzzy autocomplete) and `tmux-pomodoro-plus`;
+  dropped `tmux-copycat` and `tmux-sidebar` (redundant with the fzf pickers and
+  a persistent `C-f` conflict).
+- Keybinding overrides (`conf.d/95-overrides.tmux`) applied after TPM so
+  tmux-ultimate keys win over plugin defaults; snapshot restore moved to `M-r`
+  (resurrect owns `C-r`).
+
 ## 6.0.0 - 2026-08-18
 
 - Added Tokyo Night theme (`conf.d/35-theme.tmux`): high-contrast palette,

@@ -1,0 +1,7 @@
+# Rosé Pine — soothing, muted rose-gold elegance.
+NAME="Rosé Pine"
+LIGHT=0
+BG0="#191724"; BG1="#1f1d2e"; BG2="#26233a"
+FG0="#e0def4"; FG1="#908caa"; FG2="#6e6a86"
+ACCENT="#c4a7e7"; GREEN="#9ccfd8"; YELLOW="#f6c177"; RED="#eb6f92"
+PURPLE="#c4a7e7"; CYAN="#9ccfd8"; ORANGE="#ebbcba"; SELECT="#26233a"

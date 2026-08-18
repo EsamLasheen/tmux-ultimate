@@ -1,0 +1,7 @@
+# Dracula — the classic vampire palette.
+NAME="Dracula"
+LIGHT=0
+BG0="#282a36"; BG1="#21222c"; BG2="#191a21"
+FG0="#f8f8f2"; FG1="#cfcfe0"; FG2="#6272a4"
+ACCENT="#bd93f9"; GREEN="#50fa7b"; YELLOW="#f1fa8c"; RED="#ff5555"
+PURPLE="#bd93f9"; CYAN="#8be9fd"; ORANGE="#ffb86c"; SELECT="#44475a"
