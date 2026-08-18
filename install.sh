@@ -67,7 +67,12 @@ if [ ! -x "$HOME/.tmux/plugins/tpm/tpm" ]; then
   "$HOME/.tmux/scripts/tmux-plugin-bootstrap.sh"
 fi
 
+# Validate first, then apply the configuration to the live server. TPM's
+# command-line installer reads plugin options and its path from that server.
+# start-server guarantees this works on a fresh machine with no tmux running.
+tmux start-server 2>/dev/null || true
 tmux source-file -n "$HOME/.tmux.conf"
+tmux source-file "$HOME/.tmux.conf"
 "$HOME/.tmux/scripts/tmux-bootstrap.sh" god
 
 if systemctl --user status >/dev/null 2>&1; then

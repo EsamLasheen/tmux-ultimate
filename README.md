@@ -19,6 +19,18 @@ The installer:
 - installs user systemd units to `~/.config/systemd/user`
 - bootstraps the persistent `god` session
 
+## Theme
+
+The status line uses the Tokyo Night palette (`conf.d/35-theme.tmux`) with
+zero dependencies. Nerd Font glyphs are enabled automatically when any Nerd
+Font is installed on the system (`fc-list`); otherwise the status line falls
+back to plain glyphs that render in any font. Override the detection at any
+time:
+
+```bash
+tmux set -g @nerd_font on    # or off
+```
+
 If the user systemd bus is available, it enables:
 
 - `tmux-ultimate.service`
