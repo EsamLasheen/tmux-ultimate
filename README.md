@@ -27,6 +27,8 @@ The installer:
 surface: status line, powerline window tabs, pane borders, copy mode, messages
 and popups. Switching is instant and persists across restarts.
 
+![theme preview](assets/themes.svg)
+
 | key | theme | key | theme |
 | --- | --- | --- | --- |
 | `tokyonight` | Tokyo Night | `onedark` | One Dark |
@@ -44,6 +46,16 @@ tmux-theme.sh random               # surprise me
 
 Or press `prefix y` for the fuzzy picker with a live palette preview. Pin a
 theme in `local.tmux` with `set -g @theme "nord"`.
+
+**Tab styles** — press `prefix Y` to cycle the window-tab look:
+`pill` (powerline, default) → `solid` (flush blocks) → `minimal` (text).
+
+**Per-project themes** — drop a `.tmux-theme` file in a project directory and
+the theme follows you when you switch to a window there:
+
+```bash
+echo dracula > ~/src/myproj/.tmux-theme
+```
 
 Icons and powerline glyphs render on the **attaching** terminal, so they are on
 by default. If your terminal has no [Nerd Font](https://www.nerdfonts.com),

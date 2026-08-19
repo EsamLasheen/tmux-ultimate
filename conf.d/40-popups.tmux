@@ -12,6 +12,8 @@ bind C-k display-popup -E -w 80% -h 70% "~/.tmux/scripts/tmux-process-picker.sh"
 # ---- hyperdrive pickers ----------------------------------------------------
 # y: fuzzy theme switcher with live palette preview.
 bind y display-popup -E -w 70% -h 70% "~/.tmux/scripts/tmux-theme-picker.sh"
+# Y: cycle window tab style (pill -> solid -> minimal).
+bind Y run-shell "~/.tmux/scripts/tmux-theme.sh style next"
 # C-p: the command palette (launch everything from one place).
 bind C-p display-popup -E -w 62% -h 68% "~/.tmux/scripts/tmux-palette.sh '#{pane_id}' '#{session_name}'"
 # N: new-session wizard (templates or blank).

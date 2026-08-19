@@ -20,6 +20,7 @@ actions="$(cat <<EOF
 $(i $'\uf021' '>') reload config	tmux source-file ~/.tmux.conf; tmux display-message "config reloaded"
 $(i $'\uf1fc' '*') switch theme	"$S/tmux-theme-picker.sh"
 $(i $'\uf074' '~') random theme	"$S/tmux-theme.sh" random
+$(i $'\uf009' '=') cycle tab style	"$S/tmux-theme.sh" style next
 $(i $'\uf2d0' '+') new session (wizard)	"$S/tmux-session-wizard.sh"
 $(i $'\uf0e8' '=') session picker	"$S/tmux-session-picker.sh"
 $(i $'\uf24d' '#') clone session to scratch	tmux new-session -A -s scratch

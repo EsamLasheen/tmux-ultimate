@@ -13,6 +13,12 @@
 # Default to Nerd Font glyphs; local.tmux may override before the theme applies.
 set -g @nerd_font "on"
 
+# Window tab style: pill (powerline), solid (flush), minimal (text).
+set -g @theme_style "pill"
+
 # Keep a sane baseline while the theme applies asynchronously.
 set -g status on
 set -g status-interval 5
+
+# Per-project theming: a .tmux-theme file in a window's cwd switches the theme.
+set-hook -g after-select-window 'run-shell -b "~/.tmux/scripts/tmux-project-theme.sh \"#{pane_current_path}\""'
